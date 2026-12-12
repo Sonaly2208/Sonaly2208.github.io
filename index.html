@@ -3,51 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portafolio Allison Cirilo · Avance</title>
-<meta name="claude:search" content="Avance de un portafolio de diseño industrial en dos páginas animadas. La portada muestra una laptop cerrada con stickers sobre una mesa de madera; al tocarla se pasa a la segunda página, donde la laptop se abre y muestra ventanas con presentación, experiencia, reconocimientos y carpetas de proyectos.">
+<title>Allison Cirilo · Portafolio</title>
+<meta name="claude:search" content="Portafolio de diseño industrial a pantalla completa. Empieza con una laptop cerrada sobre una mesa; al tocarla o deslizar hacia abajo se abre y muestra presentación, experiencia, reconocimientos y carpetas de proyectos.">
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#1E1F24;color:#EDE6D8;font:15px/1.5 Arial,sans-serif;overflow-x:clip}
-header{max-width:1440px;margin:0 auto;padding:18px 16px 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-h1{margin:0;font-size:20px;font-weight:700}
-header p{margin:0;opacity:.7;font-size:14px}
-section{max-width:1440px;margin:0 auto 26px;padding:0 16px}
-section h2{margin:0 0 8px;font-size:14px;font-weight:600;opacity:.75}
-.pag{position:relative;width:100%;aspect-ratio:1440/900;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.45);background:#111}
-.pag iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-nav a{color:#EDE6D8;text-decoration:none;border:1px solid rgba(237,230,216,.35);padding:8px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-nav a:focus-visible{outline:2px solid #F0D78C;outline-offset:2px}
+html,body{margin:0;height:100%;background:#1E1F24}
+main{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+section{position:relative;height:100vh;height:100dvh;scroll-snap-align:start}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+nav{position:fixed;right:18px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:12px;z-index:5}
+nav a{width:12px;height:12px;border-radius:50%;background:rgba(38,57,111,.25);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+nav a.on{background:#26396F}
+nav a:focus-visible{outline:2px solid #26396F;outline-offset:4px}
+.pista{position:fixed;left:50%;bottom:18px;translate:-50% 0;padding:8px 16px;border-radius:999px;background:rgba(38,57,111,.85);color:#fff;font:600 13px Arial,sans-serif;z-index:5;transition:opacity .4s;pointer-events:none}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion: reduce){main{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Portafolio Allison Cirilo · avance</h1>
-  <nav><a href="#portada">Página 1</a><a href="#sobre-mi">Página 2</a><a id="ig" href="https://www.instagram.com/l_4lli/" target="_blank" rel="noopener">Instagram</a><a id="li" href="https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a" target="_blank" rel="noopener">LinkedIn</a></nav>
-</header>
-<section id="portada">
-  <h2>Página 1 · Portada. Toca la laptop para abrirla.</h2>
-  <div class="pag"><iframe src="pagina1_portada.html" title="Página 1: portada con la laptop cerrada"></iframe></div>
-</section>
-<section id="sobre-mi">
-  <h2>Página 2 · Sobre mí</h2>
-  <div class="pag"><iframe id="p2" src="pagina2_sobre_mi.html" title="Página 2: la laptop abierta con la información"></iframe></div>
-</section>
+<main id="m">
+<section id="p1"><iframe src="pagina1_portada.html" title="Portafolio Allison Cirilo · Portada"></iframe></section>
+<section id="p2"><iframe src="pagina2_sobre_mi.html" title="Portafolio Allison Cirilo · Sobre mí"></iframe></section>
+</main>
+<nav><a href="#p1" aria-label="Ir a la página 1"></a><a href="#p2" aria-label="Ir a la página 2"></a></nav>
+<div class="pista" id="pista">Toca la laptop o desliza hacia abajo ↓</div>
+<a class="oculto" id="ig" href="https://www.instagram.com/l_4lli/" target="_blank" rel="noopener">Instagram</a>
+<a class="oculto" id="li" href="https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a" target="_blank" rel="noopener">LinkedIn</a>
 <script>
 {
+  const m = document.getElementById('m');
+  const secs = [...document.querySelectorAll('section')];
+  const dots = [...document.querySelectorAll('nav a')];
+  const pista = document.getElementById('pista');
+  const marca = () => {
+    const i = Math.round(m.scrollTop / m.clientHeight);
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    pista.style.opacity = i === 0 ? 1 : 0;
+  };
+  m.addEventListener('scroll', marca, {passive: true});
+  marca();
   addEventListener('message', e => {
     if (e.data && e.data.tipo === 'abrir-enlace') {
-      const ok = {'https://www.instagram.com/l_4lli/': 'ig', 'https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a': 'li'};
-      const id = ok[e.data.url];
+      const id = {"https://www.instagram.com/l_4lli/": 'ig', "https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a": 'li'}[e.data.url];
       if (id) document.getElementById(id).click();
       return;
     }
-    if (e.data !== 'abrir-laptop') return;
-    const sec = document.getElementById('sobre-mi');
-    const f = document.getElementById('p2');
-    f.src = 'pagina2_sobre_mi.html?r=' + Date.now();
-    sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    if (e.data === 'abrir-laptop') {
+      const f = secs[1].querySelector('iframe');
+      f.src = f.getAttribute('src').split('?')[0] + '?r=' + Date.now();
+      secs[1].scrollIntoView();
+    }
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { m.scrollBy(0, m.clientHeight); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { m.scrollBy(0, -m.clientHeight); e.preventDefault(); }
   });
 }
 </script>

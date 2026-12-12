@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portafolio Allison Cirilo · Página 2</title>
+<title>Portafolio Allison Cirilo · Sobre mí</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Black&amp;family=Archivo:wght@500;700;800&amp;family=Caveat:wght@600;700&amp;family=Playfair+Display:ital,wght@1,900&amp;display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ body{margin:0}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 
-<style>html,body{margin:0;background:#1E1F24;overflow:hidden}#hoja{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0}</style>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg,#EFE8DA 0 71%,#DCC59F 71%)}#hoja{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0}</style>
 </head><body><div id="hoja">
 <div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#E9E1D3;color:#141B3A;font-family:'Archivo',sans-serif">
 <div style="position:absolute;left:0px;top:0px;width:1440px;height:900px;background:linear-gradient(180deg,#EFE8DA 0,#E9E1D3 70%)"></div>
@@ -51,4 +51,5 @@ body{margin:0}
 </div>
 </div>
 <script>function ajusta(){var e=Math.min(innerWidth/1440,innerHeight/900),h=document.getElementById('hoja');h.style.transform='translate('+((innerWidth-1440*e)/2)+'px,'+((innerHeight-900*e)/2)+'px) scale('+e+')';}addEventListener('resize',ajusta);ajusta();</script>
-<script>{document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(!a||window.parent===window)return;e.preventDefault();try{parent.postMessage({tipo:'abrir-enlace',url:a.href},'*')}catch(_){}});}</script></body></html>
+<script>{document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&window.parent!==window){e.preventDefault();try{parent.postMessage({tipo:'abrir-enlace',url:a.href},'*')}catch(_){}}});const l=document.querySelector('.laptop');if(l)l.addEventListener('click',()=>{try{parent.postMessage('abrir-laptop','*')}catch(_){}});}</script>
+</body></html>
