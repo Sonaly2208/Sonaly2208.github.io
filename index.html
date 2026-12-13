@@ -21,14 +21,14 @@ nav a:focus-visible{outline:2px solid #26396F;outline-offset:4px}
 </head>
 <body>
 <main id="m">
-<section id="portada"><iframe src="pagina1_portada.html?v=20261213181118" title="Portafolio Allison Cirilo · Portada" allow="autoplay"></iframe></section>
-<section id="proyectos"><iframe src="pagina2_sobre_mi.html?v=20261213181118" title="Portafolio Allison Cirilo · Sobre mí" allow="autoplay"></iframe></section>
-<section id="tonewood"><iframe src="proyecto_tonewood.html?v=20261213181118" title="Portafolio Allison Cirilo · Tonewood" allow="autoplay"></iframe></section>
-<section id="monari"><iframe src="proyecto_monari.html?v=20261213181118" title="Portafolio Allison Cirilo · Monari" allow="autoplay"></iframe></section>
-<section id="reliev"><iframe src="proyecto_reliev.html?v=20261213181118" title="Portafolio Allison Cirilo · Reliev" allow="autoplay"></iframe></section>
-<section id="aparacuy"><iframe src="proyecto_aparacuy.html?v=20261213181118" title="Portafolio Allison Cirilo · Aparacuy" allow="autoplay"></iframe></section>
+<section id="portada"><iframe src="pagina1_portada.html?v=20261213182202" title="Portafolio Allison Cirilo · Portada" allow="autoplay"></iframe></section>
+<section id="proyectos"><iframe src="pagina2_sobre_mi.html?v=20261213182202" title="Portafolio Allison Cirilo · Sobre mí" allow="autoplay"></iframe></section>
+<section id="reliev"><iframe src="proyecto_reliev.html?v=20261213182202" title="Portafolio Allison Cirilo · Reliev" allow="autoplay"></iframe></section>
+<section id="monari"><iframe src="proyecto_monari.html?v=20261213182202" title="Portafolio Allison Cirilo · Monari" allow="autoplay"></iframe></section>
+<section id="tonewood"><iframe src="proyecto_tonewood.html?v=20261213182202" title="Portafolio Allison Cirilo · Tonewood" allow="autoplay"></iframe></section>
+<section id="aparacuy"><iframe src="proyecto_aparacuy.html?v=20261213182202" title="Portafolio Allison Cirilo · Aparacuy" allow="autoplay"></iframe></section>
 </main>
-<nav><a href="#portada" aria-label="Ir a Portada"></a><a href="#proyectos" aria-label="Ir a Sobre mí"></a><a href="#tonewood" aria-label="Ir a Tonewood"></a><a href="#monari" aria-label="Ir a Monari"></a><a href="#reliev" aria-label="Ir a Reliev"></a><a href="#aparacuy" aria-label="Ir a Aparacuy"></a></nav>
+<nav><a href="#portada" aria-label="Ir a Portada"></a><a href="#proyectos" aria-label="Ir a Sobre mí"></a><a href="#reliev" aria-label="Ir a Reliev"></a><a href="#monari" aria-label="Ir a Monari"></a><a href="#tonewood" aria-label="Ir a Tonewood"></a><a href="#aparacuy" aria-label="Ir a Aparacuy"></a></nav>
 <div class="pista" id="pista">Toca la laptop o desliza hacia abajo ↓</div>
 <a class="oculto" id="ig" href="https://www.instagram.com/l_4lli/" target="_blank" rel="noopener">Instagram</a>
 <a class="oculto" id="li" href="https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a" target="_blank" rel="noopener">LinkedIn</a>
@@ -66,7 +66,8 @@ nav a:focus-visible{outline:2px solid #26396F;outline-offset:4px}
       const s = document.getElementById(d.id);
       if (s && s.tagName === 'SECTION') {
         if (d.id !== 'proyectos') recarga(s);
-        s.scrollIntoView();
+        // salto directo: sin deslizar por las páginas intermedias
+        s.scrollIntoView({behavior: 'instant'});
       } else {
         avisar('Este proyecto está en preparación ✦');
       }
