@@ -21,15 +21,17 @@ nav a:focus-visible{outline:2px solid #26396F;outline-offset:4px}
 </head>
 <body>
 <main id="m">
-<section id="portada"><iframe src="pagina1_portada.html?v=20261212212529" title="Portafolio Allison Cirilo · Portada" allow="autoplay"></iframe></section>
-<section id="proyectos"><iframe src="pagina2_sobre_mi.html?v=20261212212529" title="Portafolio Allison Cirilo · Sobre mí" allow="autoplay"></iframe></section>
-<section id="tonewood"><iframe src="proyecto_tonewood.html?v=20261212212529" title="Portafolio Allison Cirilo · Tonewood" allow="autoplay"></iframe></section>
+<section id="portada"><iframe src="pagina1_portada.html?v=20261212235246" title="Portafolio Allison Cirilo · Portada" allow="autoplay"></iframe></section>
+<section id="proyectos"><iframe src="pagina2_sobre_mi.html?v=20261212235246" title="Portafolio Allison Cirilo · Sobre mí" allow="autoplay"></iframe></section>
+<section id="tonewood"><iframe src="proyecto_tonewood.html?v=20261212235246" title="Portafolio Allison Cirilo · Tonewood" allow="autoplay"></iframe></section>
+<section id="monari"><iframe src="proyecto_monari.html?v=20261212235246" title="Portafolio Allison Cirilo · Monari" allow="autoplay"></iframe></section>
 </main>
-<nav><a href="#portada" aria-label="Ir a Portada"></a><a href="#proyectos" aria-label="Ir a Sobre mí"></a><a href="#tonewood" aria-label="Ir a Tonewood"></a></nav>
+<nav><a href="#portada" aria-label="Ir a Portada"></a><a href="#proyectos" aria-label="Ir a Sobre mí"></a><a href="#tonewood" aria-label="Ir a Tonewood"></a><a href="#monari" aria-label="Ir a Monari"></a></nav>
 <div class="pista" id="pista">Toca la laptop o desliza hacia abajo ↓</div>
 <a class="oculto" id="ig" href="https://www.instagram.com/l_4lli/" target="_blank" rel="noopener">Instagram</a>
 <a class="oculto" id="li" href="https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a" target="_blank" rel="noopener">LinkedIn</a>
 <a class="oculto" id="manual-tw" href="https://online.fliphtml5.com/hmamu/A4-HORIZONTAL-VKYp/#p=2" target="_blank" rel="noopener">Manual de Tonewood</a>
+<a class="oculto" id="video-mn" href="https://youtu.be/JpQGeu12HR4?si=2BA47JblXDZdgW7d" target="_blank" rel="noopener">Video de Monari</a>
 <script>
 {
   const m = document.getElementById('m');
@@ -54,7 +56,7 @@ nav a:focus-visible{outline:2px solid #26396F;outline-offset:4px}
   addEventListener('message', e => {
     const d = e.data;
     if (d && d.tipo === 'abrir-enlace') {
-      const id = {"https://www.instagram.com/l_4lli/": 'ig', "https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a": 'li', "https://online.fliphtml5.com/hmamu/A4-HORIZONTAL-VKYp/#p=2": 'manual-tw'}[d.url];
+      const id = {"https://www.instagram.com/l_4lli/": 'ig', "https://www.linkedin.com/in/allison-sonaly-cirilo-flores-60362b25a": 'li', "https://online.fliphtml5.com/hmamu/A4-HORIZONTAL-VKYp/#p=2": 'manual-tw', "https://youtu.be/JpQGeu12HR4?si=2BA47JblXDZdgW7d": 'video-mn'}[d.url];
       if (id) document.getElementById(id).click();
       return;
     }
